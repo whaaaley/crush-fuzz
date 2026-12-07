@@ -10,7 +10,6 @@ import { itemAt } from '../../utils/lookup.ts'
 import { drawsOf } from '../utils/draws.ts'
 import { seededDraw } from './random.ts'
 import { searchOf, type Target, type Verdict } from '../explore.operations.ts'
-import type { Compared } from '../utils/compared.ts'
 
 // A finding as the record keeps it: what failed, where to ask, and the input that showed it.
 export type Finding = { key: string; kind: 'throw' | 'property'; target: string; file: string; line: number; function: string; input: string; sourceHash: string }
@@ -82,11 +81,11 @@ export const lineOf = (source: string, name: string, file = 'property.ts'): numb
   return 0
 }
 
-type PropertyInput = { file: string; source: string; module: unknown; meta: z.infer<typeof exploresMeta>; seeds: unknown[][]; seed: number; compared: Compared }
+type PropertyInput = { file: string; source: string; module: unknown; meta: z.infer<typeof exploresMeta>; seeds: unknown[][]; seed: number }
 
 // Explores a property a test file exports and its test declares, from the inputs its own test passed it, failing on a verdict of failed or a throw.
 // A property or relation its test names but its file does not export as a function is refused as an error, so a misspelled one never explores in silence.
-export const exploreProperty = ({ file, source, module, meta, seeds, seed, compared }: PropertyInput): ExploreTarget['search'] => {
+export const exploreProperty = ({ file, source, module, meta, seeds, seed }: PropertyInput): ExploreTarget['search'] => {
   const property = functionOf(module, meta.explores)
   const related = meta.twin ? functionOf(module, meta.twin.related) : null
   if (!property) return () => new Error(`${file} exports no function ${meta.explores} for explore`)
@@ -122,7 +121,7 @@ export const exploreProperty = ({ file, source, module, meta, seeds, seed, compa
     refused.error = verdict
     return 'stopped'
   }
-  const target: Target = { seeds: seeds.map(([input]) => (meta.twin ? Object(input) : { input })), property: judged, counts, compared }
+  const target: Target = { seeds: seeds.map(([input]) => (meta.twin ? Object(input) : { input })), property: judged, counts }
   if (meta.twin && related) {
     const relation = meta.twin.related
     const relatedOf = (input: object): boolean => {
@@ -155,10 +154,10 @@ export const exploreProperty = ({ file, source, module, meta, seeds, seed, compa
   }
 }
 
-type ExportInput = { root: string; key: string; module: unknown; seeds: unknown[][]; covered: ReadonlySet<string>; seed: number; compared: Compared }
+type ExportInput = { root: string; key: string; module: unknown; seeds: unknown[][]; covered: ReadonlySet<string>; seed: number }
 
 // Explores an export for a throw from a site no test covered, varying the argument lists the tests passed it; a covered throw is a refusal the tests already expect.
-export const exploreExport = ({ root, key, module, seeds, covered, seed, compared }: ExportInput): ((slice: ExploreSlice) => Explored) => {
+export const exploreExport = ({ root, key, module, seeds, covered, seed }: ExportInput): ((slice: ExploreSlice) => Explored) => {
   const [, name] = unitFieldsOf(key)
   const fn = functionOf(module, name)
   // An export the capture saw called is a function, unless its module changed since, which leaves nothing to explore.
@@ -191,7 +190,7 @@ export const exploreExport = ({ root, key, module, seeds, covered, seed, compare
     Object.assign(failed, thrown)
     return 'failed'
   }
-  const target: Target = { seeds: seeds.map((args) => Object.fromEntries(args.entries())), property: judged, counts, compared }
+  const target: Target = { seeds: seeds.map((args) => Object.fromEntries(args.entries())), property: judged, counts }
   let resume: ReturnType<typeof searchOf> | undefined
   return (slice) => {
     if (slice.limitMs <= 0) return { finding: null, isSearched: false, stopped: null }

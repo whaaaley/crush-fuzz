@@ -7,7 +7,7 @@ import { recorded, scripted, seeded } from './draws.testing.ts'
 describe('All Pools Tests', () => {
   it('keeps distinct AST labels when another pair of node types shares a shape', { meta: { steps: 2259, stepsReason: 'it parses source, which the lighter tests skip' } }, () => {
     const labelOf = (source: string): boolean => {
-      const pools = poolsOf(scripted([]), { numbers: [] })
+      const pools = poolsOf(scripted([]))
       pools.learnInput(Object.fromEntries([parseSync('seed.ts', source).program].entries()))
       return pools.isTag('expression', 'type')
     }
@@ -24,14 +24,14 @@ describe('All Pools Tests', () => {
     expect(id?.type).toBe('Identifier')
     if (id?.type !== 'Identifier') return
     const { typeAnnotation: _optional, ...withoutAnnotation } = id
-    const pools = poolsOf(scripted([]), { numbers: [] })
+    const pools = poolsOf(scripted([]))
     for (const node of [id, withoutAnnotation, statement.expression]) pools.learnInput({ node })
 
     expect(pools.isTag('node', 'type')).toBe(true)
   })
 
   it('learns an exported call argument under the same holder key edits use', { meta: { steps: 256 } }, () => {
-    const pools = poolsOf(scripted([0]), { numbers: [] })
+    const pools = poolsOf(scripted([0]))
     const { program } = parseSync('seed.ts', 'fn()')
     pools.learnInput(Object.fromEntries([program].entries()))
 
@@ -42,7 +42,7 @@ describe('All Pools Tests', () => {
     it('keeps every number up to the limit under its key, then replaces one at random', { meta: { steps: 4360, stepsReason: 'a seeded draw shows each outcome only over many draws' } }, () => {
       // Arrange
       const draws = [3, ...Array.from({ length: poolLimit }, (_, index) => [0, index]).flat()]
-      const pools = poolsOf(scripted(draws), { numbers: [] })
+      const pools = poolsOf(scripted(draws))
       for (let n = 0; n < poolLimit; n++) pools.learn({ n }, '')
 
       // Act
@@ -56,7 +56,7 @@ describe('All Pools Tests', () => {
     it('keeps a full pool at its limit with no gaps however many items replace its members', { meta: { steps: 5803, stepsReason: 'a seeded draw shows each outcome only over many draws' } }, () => {
       // Arrange
       const draws = [...Array.from({ length: 500 }, () => poolLimit - 1), 0, 0, 0, poolLimit - 1]
-      const pools = poolsOf(scripted(draws), { numbers: [] })
+      const pools = poolsOf(scripted(draws))
       for (let n = 0; n < poolLimit + 500; n++) pools.learn({ n }, '')
 
       // Act
@@ -68,7 +68,7 @@ describe('All Pools Tests', () => {
 
     it('keeps each distinct string once under its key', { meta: { steps: 53 } }, () => {
       // Arrange
-      const pools = poolsOf(scripted([0, 1]), { numbers: [] })
+      const pools = poolsOf(scripted([0, 1]))
 
       // Act
       for (const tier of ['a', 'a', 'b']) pools.learn({ tier }, '')
@@ -79,7 +79,7 @@ describe('All Pools Tests', () => {
 
     it('keeps each object an array holds under the array key, learning inside it under that key too', { meta: { steps: 50 } }, () => {
       // Arrange
-      const pools = poolsOf(scripted([0, 0]), { numbers: [] })
+      const pools = poolsOf(scripted([0, 0]))
 
       // Act
       pools.learn({ items: [{ n: 3 }] }, '')
@@ -90,7 +90,7 @@ describe('All Pools Tests', () => {
 
     it('learns inside a nested object under the key holding it', { meta: { steps: 33 } }, () => {
       // Arrange
-      const pools = poolsOf(scripted([0]), { numbers: [] })
+      const pools = poolsOf(scripted([0]))
 
       // Act
       pools.learn({ order: { tier: 'gold' } }, '')
@@ -101,7 +101,7 @@ describe('All Pools Tests', () => {
 
     it('forgets every pool but the strings, which the second learning of the seeds starts from', { meta: { steps: 70 } }, () => {
       // Arrange
-      const pools = poolsOf(scripted([0, 5, 0]), { numbers: [] })
+      const pools = poolsOf(scripted([0, 5, 0]))
       pools.learn({ items: [{ n: 1, tier: 'a' }] }, '')
 
       // Act
@@ -115,7 +115,7 @@ describe('All Pools Tests', () => {
   describe('tags', () => {
     it('names a string field a tag once its values go with two shapes, each value with one', { meta: { steps: 61 } }, () => {
       // Arrange
-      const pools = poolsOf(seeded(1), { numbers: [] })
+      const pools = poolsOf(seeded(1))
 
       // Act
       pools.learn({ op: { kind: 'add', n: 1 } }, '')
@@ -128,7 +128,7 @@ describe('All Pools Tests', () => {
 
     it('drops a tag once one of its values goes with a second shape', { meta: { steps: 89 } }, () => {
       // Arrange
-      const pools = poolsOf(seeded(1), { numbers: [] })
+      const pools = poolsOf(seeded(1))
       pools.learn({ op: { kind: 'add', n: 1 } }, '')
       pools.learn({ op: { kind: 'neg' } }, '')
 
@@ -141,7 +141,7 @@ describe('All Pools Tests', () => {
 
     it('never names an index of arrays of strings a tag, whatever their lengths', { meta: { steps: 50 } }, () => {
       // Arrange
-      const pools = poolsOf(seeded(1), { numbers: [] })
+      const pools = poolsOf(seeded(1))
 
       // Act
       pools.learn({ list: ['a'] }, '')
@@ -153,7 +153,7 @@ describe('All Pools Tests', () => {
 
     it('keeps no element of an array that holds no objects', { meta: { steps: 33 } }, () => {
       // Arrange
-      const pools = poolsOf(seeded(1), { numbers: [] })
+      const pools = poolsOf(seeded(1))
 
       // Act
       pools.learn({ flags: [true, false] }, '')
@@ -164,7 +164,7 @@ describe('All Pools Tests', () => {
 
     it('never names a field of an array a tag', { meta: { steps: 35 } }, () => {
       // Arrange
-      const pools = poolsOf(scripted([0]), { numbers: [] })
+      const pools = poolsOf(scripted([0]))
 
       // Act
       pools.learn({ list: ['a', 'b'] }, '')
@@ -175,7 +175,7 @@ describe('All Pools Tests', () => {
 
     it('keeps a field one shape goes with no tag', { meta: { steps: 58 } }, () => {
       // Arrange
-      const pools = poolsOf(seeded(1), { numbers: [] })
+      const pools = poolsOf(seeded(1))
 
       // Act
       for (const kind of ['a', 'b']) pools.learn({ op: { kind } }, '')
@@ -188,7 +188,7 @@ describe('All Pools Tests', () => {
   describe('draws', () => {
     it('steps a number one either way, or draws a small one of either sign', { meta: { steps: 1993, stepsReason: 'a seeded draw shows each outcome only over many draws' } }, () => {
       // Arrange
-      const pools = poolsOf(seeded(4), { numbers: [] })
+      const pools = poolsOf(seeded(4))
 
       // Act
       const drawn = new Set(Array.from({ length: 600 }, () => Number(pools.drawNumber('n', 500))))
@@ -199,7 +199,7 @@ describe('All Pools Tests', () => {
 
     it('draws no known number where none is known', { meta: { steps: 661 } }, () => {
       // Arrange
-      const pools = poolsOf(seeded(4), { numbers: [] })
+      const pools = poolsOf(seeded(4))
 
       // Act
       const drawn = Array.from({ length: 200 }, () => Number(pools.drawNumber('n', 500)))
@@ -210,7 +210,7 @@ describe('All Pools Tests', () => {
 
     it('draws a string from the ones known under its key, or keeps the current one when none is known', { meta: { steps: 17 } }, () => {
       // Arrange
-      const pools = poolsOf(seeded(4), { numbers: [] })
+      const pools = poolsOf(seeded(4))
       pools.learn({ tier: 'gold' }, '')
 
       // Act
@@ -224,7 +224,7 @@ describe('All Pools Tests', () => {
   describe('scripted draws', () => {
     // Pools that learned 40 under `n`, drawing the given values in turn.
     const known = (draws: number[]): Pools => {
-      const pools = poolsOf(scripted(draws), { numbers: [] })
+      const pools = poolsOf(scripted(draws))
       pools.learn({ n: 40 }, '')
       return pools
     }
@@ -238,7 +238,7 @@ describe('All Pools Tests', () => {
     })
 
     it('draws a small number on a known roll when nothing is known under the key', { meta: { steps: 12 } }, () => {
-      expect(poolsOf(scripted([2, 6]), { numbers: [] }).drawNumber('n', 500)).toBe(6)
+      expect(poolsOf(scripted([2, 6])).drawNumber('n', 500)).toBe(6)
     })
 
     it('steps the current number by the draw on the last roll', { meta: { steps: 30 } }, () => {
@@ -247,15 +247,11 @@ describe('All Pools Tests', () => {
 
     it('draws a string from those known under its key by the draw', { meta: { steps: 33 } }, () => {
       // Arrange
-      const pools = poolsOf(scripted([1]), { numbers: [] })
+      const pools = poolsOf(scripted([1]))
       for (const tier of ['a', 'b']) pools.learn({ tier }, '')
 
       // Act & Assert
       expect(pools.drawString('tier', 'x')).toBe('b')
-    })
-
-    it('draws a number the code compares against, stepped by the draw, on the roll after the known ones', () => {
-      expect(poolsOf(scripted([3, 0, 1]), { numbers: [100] }).drawNumber('n', 500)).toBe(101)
     })
   })
 
@@ -266,8 +262,8 @@ describe('All Pools Tests', () => {
       const small = recorded([7, 0])
 
       // Act
-      poolsOf(step.random, { numbers: [] }).drawNumber('n', 5)
-      poolsOf(small.random, { numbers: [] }).drawNumber('n', 5)
+      poolsOf(step.random).drawNumber('n', 5)
+      poolsOf(small.random).drawNumber('n', 5)
 
       // Assert
       expect([step.asked, small.asked]).toEqual([
@@ -285,7 +281,7 @@ describe('All Pools Tests', () => {
     it('replaces a member of a full pool over every slot it holds', { meta: { steps: 1288, stepsReason: 'a seeded draw shows each outcome only over many draws' } }, () => {
       // Arrange
       const { random, asked } = recorded([0])
-      const pools = poolsOf(random, { numbers: [] })
+      const pools = poolsOf(random)
       for (let n = 0; n < poolLimit; n++) pools.learn({ n }, '')
 
       // Act
@@ -297,7 +293,7 @@ describe('All Pools Tests', () => {
 
     it('tells objects apart by their keys, not by their keys run together', { meta: { steps: 64 } }, () => {
       // Arrange
-      const pools = poolsOf(scripted([]), { numbers: [] })
+      const pools = poolsOf(scripted([]))
 
       // Act
       pools.learn({ op: { kind: 'a', ab: 1 } }, '')
@@ -309,7 +305,7 @@ describe('All Pools Tests', () => {
 
     it('learns every string an array holds, past the first', { meta: { steps: 35 } }, () => {
       // Arrange
-      const pools = poolsOf(scripted([0]), { numbers: [] })
+      const pools = poolsOf(scripted([0]))
 
       // Act
       pools.learn({ list: ['a', 'b'] }, '')
@@ -322,7 +318,7 @@ describe('All Pools Tests', () => {
   describe('inputs', () => {
     it('learns an input under the root key, so a tag on its top level is known as one', { meta: { steps: 31 } }, () => {
       // Arrange
-      const pools = poolsOf(scripted([]), { numbers: [] })
+      const pools = poolsOf(scripted([]))
 
       // Act
       for (const each of [{ kind: 'add', n: 1 }, { kind: 'neg' }]) pools.learnInput(each)

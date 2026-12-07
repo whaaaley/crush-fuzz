@@ -9,7 +9,7 @@ import type { Path } from './reads.ts'
 type Setup = { learned?: object[]; seeds?: object[]; kept?: object[]; reads?: Path[] }
 
 const editsFor = (r: Random, { learned = [], seeds = [], kept = [], reads = [] }: Setup = {}): Edits => {
-  const pools = poolsOf(r, { numbers: [] })
+  const pools = poolsOf(r)
   for (const each of learned) pools.learn(each, '')
   for (const each of seeds) pools.learnLengths(each)
   return editsOf({ r, pools, readPathsOf: () => reads, kept: () => kept })
@@ -111,7 +111,7 @@ describe('All Edits Tests', () => {
 
   it('leaves a nested tag alone after its donors are forgotten', { meta: { steps: 151 } }, () => {
     const r = scripted([1, 0, 0, 0])
-    const pools = poolsOf(r, { numbers: [] })
+    const pools = poolsOf(r)
     pools.learn({ op: { kind: 'add', n: 1 } }, '')
     pools.learn({ op: { kind: 'neg' } }, '')
     pools.forget()

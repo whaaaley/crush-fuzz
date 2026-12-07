@@ -29,7 +29,7 @@ describe('All Explore Tests', () => {
         tried++
         return 'failed'
       }
-      const target: Target = { seeds: [], property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [], property, counts: new Map() }
 
       // Act
       const found = search({ target, random: seeded(1), limitMs: 10, now: tickingClock() })
@@ -50,7 +50,7 @@ describe('All Explore Tests', () => {
         { tier: 'gold', total: 3 },
         { tier: 'basic', total: 100 },
       ]
-      const target: Target = { seeds, property, counts, compared: { numbers: [] } }
+      const target: Target = { seeds, property, counts }
 
       // Act
       const found = search({ target, random: seeded(1), limitMs: 100_000, now: tickingClock() })
@@ -65,7 +65,7 @@ describe('All Explore Tests', () => {
         Reflect.set(input, 'handled', true)
         return 'failed'
       }
-      const target: Target = { seeds: [{ n: 6, handled: false }], property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ n: 6, handled: false }], property, counts: new Map() }
 
       // Act
       const found = search({ target, random: seeded(1), limitMs: 10, now: tickingClock() })
@@ -80,13 +80,13 @@ describe('All Explore Tests', () => {
         Reflect.set(Object(readAt(input, 'child')), 'parent', input)
         return 'stopped'
       }
-      search({ target: { seeds: [seed], property, counts: new Map(), compared: { numbers: [] } }, random: seeded(1), limitMs: 10, now: tickingClock() })
+      search({ target: { seeds: [seed], property, counts: new Map() }, random: seeded(1), limitMs: 10, now: tickingClock() })
       expect(seed).toEqual({ child: {} })
     })
 
     it('finds nothing in a property no input fails', { meta: { steps: 349 } }, () => {
       // Arrange
-      const target: Target = { seeds: [{ tier: 'gold', total: 3 }], property: () => 'passed', counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ tier: 'gold', total: 3 }], property: () => 'passed', counts: new Map() }
 
       // Act
       const found = search({ target, random: seeded(1), limitMs: 4, now: tickingClock() })
@@ -102,7 +102,7 @@ describe('All Explore Tests', () => {
         { tier: 'gold', total: 100 },
         { tier: 'gold', total: 1 },
       ]
-      const target: Target = { seeds, property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds, property, counts: new Map() }
 
       // Act
       const found = search({ target, random: seeded(2), limitMs: 4, now: tickingClock() })
@@ -130,7 +130,7 @@ describe('All Explore Tests', () => {
         { left: { tier: 'gold', total: 1 }, right: { tier: 'gold', total: 1 } },
         { left: { tier: 'gold', total: 5 }, right: { tier: 'gold', total: 5 } },
       ]
-      const target: Target = { seeds, property, counts: new Map(), compared: { numbers: [] }, twin }
+      const target: Target = { seeds, property, counts: new Map(), twin }
 
       // Act
       const found = search({ target, random: seeded(3), limitMs: 100_000, now: tickingClock() })
@@ -143,7 +143,7 @@ describe('All Explore Tests', () => {
     it('never draws a value that is no number for a number field', { meta: { steps: 551 } }, () => {
       // Arrange
       const property = (input: object): Verdict => (typeof readAt(input, 'n') === 'number' ? 'passed' : 'failed')
-      const target: Target = { seeds: [{ n: 1 }, { n: 2 }], property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ n: 1 }, { n: 2 }], property, counts: new Map() }
 
       // Act
       const found = search({ target, random: seeded(1), limitMs: 8, now: tickingClock() })
@@ -159,7 +159,7 @@ describe('All Explore Tests', () => {
         tried++
         return 'passed'
       }
-      const target: Target = { seeds: [{ n: 1 }], property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ n: 1 }], property, counts: new Map() }
 
       // Act
       search({ target, random: seeded(1), limitMs: 4, now: tickingClock(5000) })
@@ -184,7 +184,7 @@ describe('All Explore Tests', () => {
         { left: { level: 1, secret: 1 }, right: { level: 1, secret: 1 } },
         { left: { level: 2, secret: 5 }, right: { level: 2, secret: 5 } },
       ]
-      const target: Target = { seeds, property, counts: new Map(), compared: { numbers: [] }, twin: { first: 'left', second: 'right', related } }
+      const target: Target = { seeds, property, counts: new Map(), twin: { first: 'left', second: 'right', related } }
 
       // Act
       const found = search({ target, random: seeded(2), limitMs: 100_000, now: tickingClock() })
@@ -206,7 +206,7 @@ describe('All Explore Tests', () => {
           { tier: 'gold', total: 3 },
           { tier: 'basic', total: 9 },
         ]
-        const target: Target = { seeds, property, counts: new Map(), compared: { numbers: [] } }
+        const target: Target = { seeds, property, counts: new Map() }
         search({ target, random: seeded(seed), limitMs: 100, now: tickingClock() })
         return tried
       }
@@ -231,7 +231,7 @@ describe('All Explore Tests', () => {
         calls++
         return 'passed'
       }
-      const target: Target = { seeds: [{ a: 1 }, { a: 2 }], property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ a: 1 }, { a: 2 }], property, counts: new Map() }
 
       // Act
       search({ target, random: seeded(1), limitMs: 0, now: tickingClock() })
@@ -247,7 +247,7 @@ describe('All Explore Tests', () => {
         calls++
         return 'passed'
       }
-      const target: Target = { seeds: [{ a: 1 }], property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ a: 1 }], property, counts: new Map() }
 
       // Act
       search({ target, random: seeded(1), limitMs: 1, now: tickingClock() })
@@ -258,7 +258,7 @@ describe('All Explore Tests', () => {
 
     it('keeps a failure a seed shows, though the budget allows no call past it', { meta: { steps: 66 } }, () => {
       // Arrange
-      const target: Target = { seeds: [{ a: 1 }], property: () => 'failed', counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ a: 1 }], property: () => 'failed', counts: new Map() }
 
       // Act
       const found = search({ target, random: seeded(1), limitMs: 2, now: tickingClock() })
@@ -270,7 +270,7 @@ describe('All Explore Tests', () => {
     it('keeps a failure an edit shows in its discard check, though the budget ends before its test', { meta: { steps: 294 } }, () => {
       // Arrange
       const property = (input: object): Verdict => (readAt(input, 'a') === 1 ? 'passed' : 'failed')
-      const target: Target = { seeds: [{ a: 1 }], property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ a: 1 }], property, counts: new Map() }
 
       // Act
       const found = search({ target, random: seeded(1), limitMs: 8, now: tickingClock() })
@@ -286,7 +286,7 @@ describe('All Explore Tests', () => {
         calls++
         return readAt(input, 'a') === 1 ? 'passed' : 'failed'
       }
-      const target: Target = { seeds: [{ a: 1 }], property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ a: 1 }], property, counts: new Map() }
       const callsWithin = (limitMs: number): number => {
         calls = 0
         search({ target, random: seeded(1), limitMs, now: tickingClock() })
@@ -307,7 +307,7 @@ describe('All Explore Tests', () => {
         tried.push(Number(readAt(input, 'a')))
         return 'failed'
       }
-      const target: Target = { seeds: [{ a: 1 }, { a: 2 }], property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ a: 1 }, { a: 2 }], property, counts: new Map() }
 
       // Act
       const found = search({ target, random: seeded(1), limitMs: 100, now: tickingClock() })
@@ -322,7 +322,7 @@ describe('All Explore Tests', () => {
         structuredClone(input)
         return 'passed'
       }
-      const target: Target = { seeds: [{ a: 1 }, { a: 2 }], property: (input) => (safe(() => property(input)).error ? 'failed' : 'passed'), counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ a: 1 }, { a: 2 }], property: (input) => (safe(() => property(input)).error ? 'failed' : 'passed'), counts: new Map() }
 
       // Act
       const found = search({ target, random: seeded(1), limitMs: 200, now: tickingClock() })
@@ -345,7 +345,7 @@ describe('All Explore Tests', () => {
         events.push('related')
         return true
       }
-      const target: Target = { seeds: [{ left: { n: 1 }, right: { n: 1 } }], property, counts: new Map(), compared: { numbers: [] }, twin: { first: 'left', second: 'right', related } }
+      const target: Target = { seeds: [{ left: { n: 1 }, right: { n: 1 } }], property, counts: new Map(), twin: { first: 'left', second: 'right', related } }
 
       // Act
       const found = search({ target, random: seeded(1), limitMs: 100_000, now: tickingClock() })
@@ -365,7 +365,7 @@ describe('All Explore Tests', () => {
         calls.push('related')
         return true
       }
-      const target: Target = { seeds: [{ left: { a: 1 }, right: { a: 1 } }], property, counts: new Map(), compared: { numbers: [] }, twin: { first: 'left', second: 'right', related } }
+      const target: Target = { seeds: [{ left: { a: 1 }, right: { a: 1 } }], property, counts: new Map(), twin: { first: 'left', second: 'right', related } }
 
       // Act
       search({ target, random: seeded(1), limitMs: 2, now: tickingClock() })
@@ -381,7 +381,7 @@ describe('All Explore Tests', () => {
         calls++
         return 'stopped'
       }
-      const target: Target = { seeds: [{ a: 1 }, { a: 2 }], property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ a: 1 }, { a: 2 }], property, counts: new Map() }
 
       // Act
       const found = search({ target, random: seeded(1), limitMs: 100_000, now: tickingClock() })
@@ -393,7 +393,7 @@ describe('All Explore Tests', () => {
     it('runs no input past the seeds with no budget', { meta: { steps: 56 } }, () => {
       // Arrange
       const { random, asked } = lowest()
-      const target: Target = { seeds: [{ a: 1 }], property: () => 'passed', counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ a: 1 }], property: () => 'passed', counts: new Map() }
 
       // Act
       search({ target, random, limitMs: 0, now: tickingClock() })
@@ -410,7 +410,7 @@ describe('All Explore Tests', () => {
         calls++
         return 'passed'
       }
-      const target: Target = { seeds: [{ a: 1 }], property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ a: 1 }], property, counts: new Map() }
 
       // Act
       search({ target, random, limitMs: 1, now: stoppedAfter(256) })
@@ -422,7 +422,7 @@ describe('All Explore Tests', () => {
     it('never redraws a tag on the top level of an input alone, drawing nothing for it', { meta: { steps: 25788, stepsReason: 'a seeded draw shows each outcome only over many draws' } }, () => {
       // Arrange
       const { random, asked } = lowest()
-      const target: Target = { seeds: [{ kind: 'add', n: 1 }, { kind: 'neg' }], property: () => 'passed', counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ kind: 'add', n: 1 }, { kind: 'neg' }], property: () => 'passed', counts: new Map() }
 
       // Act
       search({ target, random, limitMs: 1, now: stoppedAfter(256) })
@@ -441,7 +441,7 @@ describe('All Explore Tests', () => {
       // Arrange
       const { random, asked } = lowest()
       const seeds = Array.from({ length: 10 }, (_, a) => ({ a }))
-      const target: Target = { seeds, property: () => 'passed', counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds, property: () => 'passed', counts: new Map() }
 
       // Act
       search({ target, random, limitMs: 1, now: stoppedAfter(256) })
@@ -456,7 +456,7 @@ describe('All Explore Tests', () => {
       const { random, asked } = lowest()
       const related = (input: object): boolean => readAt(readAt(input, 'left'), 'a') === readAt(readAt(input, 'right'), 'a')
       const twin = { first: 'left', second: 'right', related }
-      const target: Target = { seeds: [{ left: { a: 1 }, right: { a: 1 } }], property: () => 'passed', counts: new Map(), compared: { numbers: [] }, twin }
+      const target: Target = { seeds: [{ left: { a: 1 }, right: { a: 1 } }], property: () => 'passed', counts: new Map(), twin }
 
       // Act
       search({ target, random, limitMs: 1, now: stoppedAfter(256) })
@@ -474,7 +474,7 @@ describe('All Explore Tests', () => {
         { left: { kind: 'add', n: 1 }, right: null },
         { left: { kind: 'neg' }, right: null },
       ]
-      const target: Target = { seeds, property: () => 'passed', counts: new Map(), compared: { numbers: [] }, twin }
+      const target: Target = { seeds, property: () => 'passed', counts: new Map(), twin }
 
       // Act
       search({ target, random, limitMs: 1, now: stoppedAfter(256) })
@@ -487,7 +487,7 @@ describe('All Explore Tests', () => {
     it('stops at the first check where exactly the limit has passed', { meta: { steps: 133 } }, () => {
       // Arrange
       const { random, asked } = lowest()
-      const target: Target = { seeds: [{ a: 1 }], property: () => 'passed', counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ a: 1 }], property: () => 'passed', counts: new Map() }
 
       // Act
       search({ target, random, limitMs: 2, now: tickingClock() })
@@ -506,7 +506,7 @@ describe('All Explore Tests', () => {
         if (readAt(input, 'a') === 2) counts.set('y', 1)
         return 'passed'
       }
-      const target: Target = { seeds: [{ a: 1 }, { a: 2 }], property, counts, compared: { numbers: [] } }
+      const target: Target = { seeds: [{ a: 1 }, { a: 2 }], property, counts }
 
       // Act
       search({ target, random, limitMs: 1, now: stoppedAfter(256) })
@@ -523,7 +523,7 @@ describe('All Explore Tests', () => {
     it('draws seventeen edits for an input the property keeps discarding, the first and sixteen redraws', { meta: { steps: 2537 } }, () => {
       // Arrange
       const property = (input: object): Verdict => (readAt(input, 'seen') ? 'passed' : 'discarded')
-      const target: Target = { seeds: [{ a: 1 }], property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ a: 1 }], property, counts: new Map() }
 
       const editsWithin = (reads: number): number => {
         const draws = lowest()
@@ -543,7 +543,7 @@ describe('All Explore Tests', () => {
       const { random, asked } = lowest()
       const first = Object.fromEntries(Array.from({ length: 20 }, (_, at) => [`f${at}`, at]))
       const twin = { first: 'left', second: 'right', related: (): boolean => true }
-      const target: Target = { seeds: [{ left: first, right: first }], property: () => 'passed', counts: new Map(), compared: { numbers: [] }, twin }
+      const target: Target = { seeds: [{ left: first, right: first }], property: () => 'passed', counts: new Map(), twin }
 
       // Act
       search({ target, random, limitMs: 1, now: stoppedAfter(256) })
@@ -556,7 +556,7 @@ describe('All Explore Tests', () => {
       // Arrange
       const { random, asked } = lowest()
       const twin = { first: 'left', second: 'right', related: (): boolean => true }
-      const target: Target = { seeds: [{ left: { a: 1, b: 2 }, right: { a: 1, b: 2 } }], property: () => 'passed', counts: new Map(), compared: { numbers: [] }, twin }
+      const target: Target = { seeds: [{ left: { a: 1, b: 2 }, right: { a: 1, b: 2 } }], property: () => 'passed', counts: new Map(), twin }
 
       // Act
       search({ target, random, limitMs: 1, now: stoppedAfter(256) })
@@ -601,13 +601,13 @@ describe('All Explore Tests', () => {
     },
     () => {
       // Every input the property saw, in order, as JSON, under the lowest draws.
-      const triedUnderLowest = (target: Omit<Target, 'property' | 'counts' | 'compared'>): string[] => {
+      const triedUnderLowest = (target: Omit<Target, 'property' | 'counts'>): string[] => {
         const tried: string[] = []
         const property = (input: object): Verdict => {
           tried.push(JSON.stringify(input))
           return 'passed'
         }
-        const whole: Target = { ...target, property, counts: new Map(), compared: { numbers: [] } }
+        const whole: Target = { ...target, property, counts: new Map() }
         search({ target: whole, random: lowest().random, limitMs: 1, now: stoppedAfter(256) })
         return tried
       }
@@ -647,7 +647,7 @@ describe('All Explore Tests', () => {
         int: (min: number, max: number): number => (max === 8 ? 8 : min < 0 ? 1 : min),
         pick: <T>(items: readonly T[]): T => itemAt(items, items.length - 1),
       }
-      const resume = searchOf({ target: { seeds: [{ n: 1 }], property, counts, compared: { numbers: [] } }, random })
+      const resume = searchOf({ target: { seeds: [{ n: 1 }], property, counts }, random })
       for (const runs of [2, 1]) {
         let left = runs
         resume({ limitMs: 10, now: tickingClock(), takeRun: () => left-- > 0 })
@@ -660,7 +660,7 @@ describe('All Explore Tests', () => {
         values.push(readAt(input, 'n'))
         return 'passed'
       }
-      const resume = searchOf({ target: { seeds: [{ n: 1 }, { n: 2 }], property, counts: new Map(), compared: { numbers: [] } }, random: seeded(1) })
+      const resume = searchOf({ target: { seeds: [{ n: 1 }, { n: 2 }], property, counts: new Map() }, random: seeded(1) })
       for (let slice = 0; slice < 2; slice++) {
         let left = 1
         resume({ limitMs: 10, now: tickingClock(), takeRun: () => left-- > 0 })
@@ -675,7 +675,7 @@ describe('All Explore Tests', () => {
         calls++
         return 'passed'
       }
-      const target: Target = { seeds: [{ value: 1 }], property, counts: new Map(), compared: { numbers: [] } }
+      const target: Target = { seeds: [{ value: 1 }], property, counts: new Map() }
       const inputs = { target, random: seeded(1), limitMs: 10, now: tickingClock(), takeRun }
 
       search(inputs)

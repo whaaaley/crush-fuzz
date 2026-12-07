@@ -6,7 +6,6 @@ import { runInNewContext } from 'node:vm'
 import { describe, expect, it } from 'vite-plus/test'
 import { counters, countersOf, limitedRun, stateOf, unitKeyOf } from '@whaaaley/crush/api'
 import { safe } from '../../utils/safe.ts'
-import type { Compared } from '../utils/compared.ts'
 import { exploreExport as exportSearchOf, exploreProperty as propertySearchOf, exploresMeta, lineOf, type ExploreSlice } from './explore.ts'
 
 const { __t: sharedTick } = countersOf(counters)
@@ -21,10 +20,10 @@ const rootWith = (source: string): string => {
   return root
 }
 
-// A seed and a limit counted on a clock that moves one millisecond each read, so a search tries the same inputs on every run, whatever the machine, with no compared literals to draw.
-const settled = (): { seed: number; limitMs: number; now: () => number; compared: Compared } => {
+// A seed and a limit counted on a clock that moves one millisecond each read, so a search tries the same inputs on every run, whatever the machine.
+const settled = (): { seed: number; limitMs: number; now: () => number } => {
   let at = 0
-  return { seed: 1, limitMs: 50, now: () => at++, compared: { numbers: [] } }
+  return { seed: 1, limitMs: 50, now: () => at++ }
 }
 
 describe('All Explore Edge Tests', () => {

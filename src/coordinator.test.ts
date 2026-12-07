@@ -1,11 +1,10 @@
 import { join } from 'node:path'
 import { describe, expect, inject, it } from 'vite-plus/test'
-import { type LoadedTestFile, capturedCallsOf, plannedSourcesOf, reachGraphOf, rootProvideKey, saveFindings, testFilePattern, unitFieldsOf, unitKeyOf } from '@whaaaley/crush/api'
+import { type LoadedTestFile, capturedCallsOf, reachGraphOf, rootProvideKey, saveFindings, testFilePattern, unitFieldsOf, unitKeyOf } from '@whaaaley/crush/api'
 import { exploreExport, exploreProperty, exploresMeta, type ExploreSlice, type ExploreTarget } from './explore/edges/explore.ts'
 import { coveredOf, seedsOf, unreplayableOf } from './explore/seeds.operations.ts'
 import { explorableOf, graphOf, skippedOf, unexploredOf } from './explore/targets.operations.ts'
 import { shareOf } from './explore/explore.operations.ts'
-import { type Compared, comparedOf, joinCompared } from './explore/utils/compared.ts'
 import { exploreBudgetOf, targetSliceOf } from './explore/limits.operations.ts'
 import { fuzzLimitsProvideKey, fuzzPathsProvideKey, fuzzSeedProvideKey } from './edges/vitest.ts'
 
@@ -22,11 +21,6 @@ const paths = inject(fuzzPathsProvideKey)
 const { data: reach, error: reachError } = reachGraphOf(root)
 if (reachError) throw reachError
 const graph = graphOf(reach)
-const { data: planned, error: plannedError } = plannedSourcesOf(root)
-if (plannedError) throw plannedError
-// The literals each planned source compares against, read once, and a target's as those of every file its calls reach.
-const comparedByFile = new Map(planned.map(({ path, code }) => [path, comparedOf(path, code)]))
-const comparedFor = (key: string): Compared => joinCompared(explorableOf({ ...graph, keys: [key], paths: null }).flatMap(({ files }) => files.flatMap((file) => comparedByFile.get(file) ?? [])))
 // Export search excludes edge-reaching targets and respects related paths.
 const candidates = [...seeds.keys()].filter((key) => !testFilePattern.test(unitFieldsOf(key)[0]))
 const explorable = new Set(explorableOf({ ...graph, keys: candidates, paths: paths && new Set(paths) }).map(({ key }) => key))
@@ -44,7 +38,7 @@ const propertiesOf = (files: LoadedTestFile[]): ExploreTarget[] => {
       const lists = seeds.get(key)
       if (!lists || !explorableOf({ ...graph, keys: [key], paths: related }).length) return []
       if (meta.twin && !explorableOf({ ...graph, keys: [unitKeyOf(file, meta.twin.related)], paths: null }).length) return []
-      return [{ key, search: exploreProperty({ file, source, module, meta, seeds: lists, seed, compared: comparedFor(key) }) }]
+      return [{ key, search: exploreProperty({ file, source, module, meta, seeds: lists, seed }) }]
     })
   })
 }
@@ -61,7 +55,7 @@ describe('crush-fuzz', () => {
         return {
           key,
           search: async (slice: ExploreSlice): Promise<ReturnType<ReturnType<typeof exploreExport>>> => {
-            resume ??= exploreExport({ root, key, module: await import(join(root, unitFieldsOf(key)[0])), seeds: lists, covered, seed, compared: comparedFor(key) })
+            resume ??= exploreExport({ root, key, module: await import(join(root, unitFieldsOf(key)[0])), seeds: lists, covered, seed })
             return resume(slice)
           },
         }

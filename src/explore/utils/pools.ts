@@ -2,7 +2,6 @@
 import type { Random } from './draws.ts'
 import { fieldOf, holderKeyOf, isHolder, isIndex, keysOf, type Path } from './reads.ts'
 import { entryAt } from '../../utils/lookup.ts'
-import type { Compared } from './compared.ts'
 
 // The most items one pool keeps under one key, a sample once more arrive.
 export const poolLimit = 256
@@ -28,7 +27,7 @@ export type Pools = {
   drawString: (key: string, current: unknown, holderKey?: string) => unknown
 }
 
-export const poolsOf = (r: Random, compared: Compared): Pools => {
+export const poolsOf = (r: Random): Pools => {
   const stringsAt = new Map<string, string[]>()
   const numbersAt = new Map<string, unknown[]>()
   const donorsAt = new Map<string, { container: unknown; value: unknown }[]>()
@@ -95,7 +94,6 @@ export const poolsOf = (r: Random, compared: Compared): Pools => {
     const roll = r.int(0, 8)
     const known = numbersAt.get(key)
     if (roll < keyedDraws && known) return r.pick(known)
-    if (roll === keyedDraws && compared.numbers.length) return r.pick(compared.numbers) + r.int(-1, 1)
     return roll === 8 ? current + r.int(-1, 1) : r.int(-8, 8)
   }
 

@@ -9,7 +9,7 @@ import { readAt } from './reads.testing.ts'
 // The twin plan and variation over fresh pools that learned the given inputs.
 const twinFor = (learned: object[] = [], seed = 1): Twin => {
   const r = seeded(seed)
-  const pools = poolsOf(r, { numbers: [] })
+  const pools = poolsOf(r)
   for (const each of learned) pools.learn(each, '')
   const { resized } = editsOf({ r, pools, readPathsOf: () => [], kept: () => [] })
   return twinOf({ r, pools, resized })
@@ -55,7 +55,7 @@ describe('All Twin Tests', () => {
     it('keeps the length of a tuple the seeds hold at one length under a named argument', { meta: { steps: 114 } }, () => {
       // Arrange
       const r = seeded(1)
-      const pools = poolsOf(r, { numbers: [] })
+      const pools = poolsOf(r)
       const seed = {
         left: [
           [1, 'a'],
@@ -249,7 +249,7 @@ describe('All Twin Tests', () => {
     // The variation over pools that learned `z` under `s`, drawing the given values in turn.
     const scriptedTwin = (draws: number[]): Twin => {
       const r = scripted(draws)
-      const pools = poolsOf(r, { numbers: [] })
+      const pools = poolsOf(r)
       pools.learn({ s: 'z' }, '')
       const { resized } = editsOf({ r, pools, readPathsOf: () => [], kept: () => [] })
       return twinOf({ r, pools, resized })
@@ -294,7 +294,7 @@ describe('All Twin Tests', () => {
     it('draws each free field coin from zero to 999 and the array coin from zero to 99', { meta: { steps: 23 } }, () => {
       // Arrange
       const { random, asked } = recorded([999, 999, 99])
-      const pools = poolsOf(random, { numbers: [] })
+      const pools = poolsOf(random)
       const { resized } = editsOf({ r: random, pools, readPathsOf: () => [], kept: () => [] })
       const twin = twinOf({ r: random, pools, resized })
       const plan = { numbers: [['n', 1]] as [string, number][], strings: ['s'], children: [], resizes: 'list', free: 3 }

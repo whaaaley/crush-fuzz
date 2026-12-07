@@ -3,7 +3,6 @@ import { readPathsOf, sizeLimitOf, twinReadsOf } from './utils/guide.ts'
 import { keptInputsOf } from './utils/keep.ts'
 import { poolsOf } from './utils/pools.ts'
 import { twinOf } from './utils/twin.ts'
-import type { Compared } from './utils/compared.ts'
 import type { Random } from './utils/draws.ts'
 import { fieldOf, holderKeyOf, withAt } from './utils/reads.ts'
 import { itemAt } from '../utils/lookup.ts'
@@ -18,8 +17,6 @@ export type Target = {
   property: (input: object) => Verdict
   // The fork counters a run of the property fills.
   counts: Map<string, number>
-  // The literals the code the property reaches compares against.
-  compared: Compared
   // For a property over two runs: the keys of the input's two sides, and the relation its precondition holds between them.
   twin?: { first: string; second: string; related: (input: object) => boolean }
 }
@@ -64,7 +61,7 @@ export const searchOf = ({ target, random: r }: Pick<SearchInput, 'target' | 'ra
   const mirrored = (base: object): object => (twin ? withAt(base, [twin.second], 0, (holder) => fieldOf(holder, twin.first)) : base)
   const forRead = (base: object): object => structuredClone(mirrored(base))
 
-  const pools = poolsOf(r, target.compared)
+  const pools = poolsOf(r)
   const { learnInput } = pools
 
   const seedBases = target.seeds.map(baseOf)
