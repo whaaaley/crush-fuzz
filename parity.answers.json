@@ -1,0 +1,319 @@
+{
+  "crush": {
+    "files": {
+      ".github/workflows/check.yaml": {
+        "d46ff4a90b5b": [
+          {
+            "why": "crush-fuzz integration suite runs in seconds, so CI runs it, and it has no ESLint port to check for parity",
+            "verdict": "project",
+            "behavior": "which checks gate a crush-fuzz release"
+          }
+        ]
+      },
+      ".gitignore": {
+        "7512c0e4e011": [
+          {
+            "why": "crush-fuzz is recorded by crush, whose record folder is .crush; the swap turns it into a folder nothing writes",
+            "verdict": "project",
+            "behavior": "ignoring the record crush writes when crush-fuzz runs its own record"
+          }
+        ]
+      },
+      "LICENSE": {
+        "5b23993042cc": [
+          {
+            "why": "crush-fuzz ports no ESLint, eslint-scope or StrykerJS code, so it carries none of their notices",
+            "verdict": "project",
+            "behavior": "the notices the published package carries"
+          }
+        ]
+      },
+      "README.md": {
+        "0121f5c56ad2": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "048674ce04ef": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "0ff6ea621428": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "16eaec65ea8a": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "1c2e645941e9": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "259065d23dea": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "3c5f6461a765": [
+          {
+            "why": "crush documents its record loop in Usage as the product, where crush-fuzz runs it over itself as a check",
+            "verdict": "project",
+            "behavior": "where the README sends a contributor to run crush"
+          }
+        ],
+        "5b329618c6de": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "744f874b071f": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "77baa6f4f9e1": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "79ce82e029cf": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "7c9367654f1f": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "83419b8e3e40": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "908bb9cab989": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "95409246417f": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "998893a33329": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin with its own folders, not the staged engine",
+            "verdict": "project",
+            "behavior": "the layout the README maps for contributors"
+          }
+        ],
+        "ae6ec9ef2e9d": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "ba9082a2641d": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ]
+      },
+      "package.json": {
+        "1a70deda35fa": [
+          {
+            "why": "crush-fuzz ports no StrykerJS mutators and lints with oxlint alone, so it needs neither",
+            "verdict": "project",
+            "behavior": "the dev tools crush-fuzz builds and tests with"
+          }
+        ],
+        "1ade35e0d4d0": [
+          {
+            "why": "crush-fuzz plugs into crush, so it peers on crush rather than on vite-plus",
+            "verdict": "project",
+            "behavior": "what a consumer must install beside crush-fuzz"
+          }
+        ],
+        "1adf8a31067b": [
+          {
+            "why": "crush-fuzz exports one plugin entry; reporter, hints, api and task-meta are crush entry points",
+            "verdict": "project",
+            "behavior": "what a consumer can import from @whaaaley/crush-fuzz"
+          }
+        ],
+        "63639695e452": [
+          {
+            "why": "crush-fuzz keeps no Drizzle schema and ports no ESLint code, and tests against the crush it plugs into",
+            "verdict": "project",
+            "behavior": "the dev tools crush-fuzz builds and tests with"
+          }
+        ],
+        "7cecdc7f5398": [
+          {
+            "why": "crush-fuzz runs the published crush reporters and has no stresses or parity suites",
+            "verdict": "project",
+            "behavior": "the tasks crush-fuzz offers its contributors"
+          }
+        ],
+        "7d7bd6de4353": [
+          {
+            "why": "crush-fuzz is its own package with its own version line and purpose",
+            "verdict": "project",
+            "behavior": "the version and description npm shows for crush-fuzz"
+          }
+        ],
+        "9406a02b9fe5": [
+          {
+            "why": "crush-fuzz keeps no SQLite record of its own, so it has no Drizzle",
+            "verdict": "project",
+            "behavior": "crush-fuzz runtime dependencies"
+          }
+        ],
+        "99bd0b4bc173": [
+          {
+            "why": "crush-fuzz mutates no regular expressions, so it has no weapon-regex",
+            "verdict": "project",
+            "behavior": "crush-fuzz runtime dependencies"
+          }
+        ],
+        "fc8ee79c1dfd": [
+          {
+            "why": "crush-fuzz ships no migrations, ported licenses, skill or references, only its built dist",
+            "verdict": "project",
+            "behavior": "which files the published package carries"
+          }
+        ]
+      },
+      "scripts/ci/publish-jsr.sh": {
+        "99fa5a5f8714": [
+          {
+            "why": "crush-fuzz has zod schemas but no Drizzle tables",
+            "verdict": "project",
+            "behavior": "what the JSR publish comment explains"
+          }
+        ]
+      },
+      "tsconfig.build.json": {
+        "4873a8ec5ea0": [
+          {
+            "why": "crush-fuzz builds its one coordinator test file into dist, where crush builds its judge and report runners",
+            "verdict": "project",
+            "behavior": "which test files the published build carries"
+          }
+        ]
+      },
+      "tsconfig.json": {
+        "57a29383da5a": [
+          {
+            "why": "crush-fuzz keeps no Drizzle schema, so it has no drizzle.config.ts or planted fixtures to type-check or skip",
+            "verdict": "project",
+            "behavior": "which files crush-fuzz type-checks"
+          }
+        ],
+        "d2b3d00e1b4a": [
+          {
+            "why": "crush-fuzz tests read crush task meta types from @whaaaley/crush",
+            "verdict": "project",
+            "behavior": "type checking of meta fields in crush-fuzz tests"
+          }
+        ]
+      },
+      "vite.config.ts": {
+        "186b302d44da": [
+          {
+            "why": "crush-fuzz takes the crush projects from the published crush, and has no parity folders to resolve",
+            "verdict": "project",
+            "behavior": "the test projects crush-fuzz runs"
+          }
+        ],
+        "1b37223941d4": [
+          {
+            "why": "crush-fuzz has no parity corpus, so its unit and integration projects stand alone",
+            "verdict": "project",
+            "behavior": "the test projects crush-fuzz runs"
+          }
+        ],
+        "1b5386f9e95e": [
+          {
+            "why": "crush-fuzz has no stresses or parity modes",
+            "verdict": "project",
+            "behavior": "the test projects crush-fuzz runs"
+          }
+        ],
+        "3956782985d8": [
+          {
+            "why": "crush-fuzz keeps its coordinator out of its own suites and has no parity projects",
+            "verdict": "project",
+            "behavior": "the test projects crush-fuzz runs"
+          }
+        ],
+        "7cb598cc1e7e": [
+          {
+            "why": "crush-fuzz has no migrations or planted fixtures to leave out of lint",
+            "verdict": "project",
+            "behavior": "which files lint reads"
+          }
+        ],
+        "a5fbcd755877": [
+          {
+            "why": "crush-fuzz has no migrations, fixtures, tables, scopes port or skill to leave out of the format check",
+            "verdict": "project",
+            "behavior": "which files the format check reads"
+          }
+        ],
+        "ba5c27c62b42": [
+          {
+            "why": "crush-fuzz defines no crush engine or parity projects to import",
+            "verdict": "project",
+            "behavior": "the test projects crush-fuzz runs"
+          }
+        ],
+        "ff8f358513b0": [
+          {
+            "why": "crush-fuzz entries are its plugin and the coordinator crush loads by path, and it has no JSX setting to state",
+            "verdict": "project",
+            "behavior": "the test projects crush-fuzz runs"
+          }
+        ]
+      }
+    },
+    "patterns": {}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/npm/konsistent@1.0.0-beta.13/konsistent.schema.json",
+  "version": "v1",
+  "conventions": [
+    {
+      "name": "sources-tested",
+      "description": "Each source keeps its tests beside it, outside the edges, which integration tests cover.",
+      "paths": ["src/**/{name}.ts", "!src/**/*.test.ts", "!src/**/*.testing.ts", "!src/**/*.parity.ts", "!src/**/*.d.ts", "!src/**/edges/**"],
+      "must": {
+        "haveType": "file",
+        "haveFiles": ["${name}.test.ts"]
+      }
+    },
+    {
+      "name": "kind-sources-tested",
+      "description": "Each source named by its kind, as an operations file, keeps its tests beside it, with the same files left out.",
+      "paths": ["src/**/{name}.{kind}.ts", "!src/**/*.test.ts", "!src/**/*.testing.ts", "!src/**/*.parity.ts", "!src/**/*.d.ts", "!src/**/edges/**"],
+      "must": {
+        "haveType": "file",
+        "haveFiles": ["${name}.${kind}.test.ts"]
+      }
+    }
+  ]
+}

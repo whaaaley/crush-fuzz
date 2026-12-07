@@ -1,0 +1,12 @@
+{
+  "name": "@whaaaley/crush-fuzz",
+  "version": "0.1.0",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/edges/plugin.ts"
+  },
+  "publish": {
+    "include": ["src", "LICENSE", "README.md"],
+    "exclude": ["src/**/*.integration.test.ts", "src/edges/provided.ts", "src/edges/plugin.npm.ts"]
+  }
+}

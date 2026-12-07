@@ -1,0 +1,59 @@
+{
+  "name": "@whaaaley/crush-fuzz",
+  "version": "0.1.0",
+  "description": "Finds inputs that break TypeScript exports from the calls a crush record kept",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whaaaley/crush-fuzz.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/edges/plugin.npm.d.ts",
+      "default": "./dist/edges/plugin.npm.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "vp run build",
+    "prepack": "vp run build",
+    "typecheck": "tsc -p .",
+    "lint": "vp lint --deny-warnings --report-unused-disable-directives",
+    "fmt": "vp fmt --check",
+    "konsistent": "konsistent",
+    "test:unit": "vp test --run --project unit",
+    "test:integration": "vp test --run --project integration",
+    "record": "vp test --run --mode record --project record --reporter @whaaaley/crush/reporter",
+    "record:related": "vp test related --run --mode record --project record --reporter @whaaaley/crush/reporter",
+    "judge": "vp test --run --mode judge --project judge --reporter @whaaaley/crush/reporter",
+    "judge:related": "vp test related --run --mode judge --project judge --reporter @whaaaley/crush/reporter",
+    "judge:redundant": "vp test --run --mode redundant --project judge --reporter @whaaaley/crush/reporter",
+    "questions": "vp test --run --mode questions --project questions --reporter default --reporter @whaaaley/crush/hints",
+    "questions:related": "vp test related --run --mode questions --project questions --reporter default --reporter @whaaaley/crush/hints"
+  },
+  "packageManager": "pnpm@10.18.0",
+  "dependencies": {
+    "oxc-parser": "^0.159.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@whaaaley/crush": "^0.3.0-next.11",
+    "jsr": "^0.14.3",
+    "konsistent": "1.0.0-beta.13",
+    "typescript": "^7.0.2",
+    "vite-plus": "^1.9.0"
+  },
+  "homepage": "https://github.com/whaaaley/crush-fuzz#readme",
+  "bugs": {
+    "url": "https://github.com/whaaaley/crush-fuzz/issues"
+  },
+  "peerDependencies": {
+    "@whaaaley/crush": "^0.3.0-next.11"
+  }
+}
