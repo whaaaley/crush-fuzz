@@ -140,12 +140,12 @@ These were proposed and declined:
 ## Contributing
 
 1. Clone crush-fuzz and run `vp install` at its root.
-2. Run the checks in [Testing instructions](#testing-instructions) before each commit.
-3. Write each commit message as a Conventional Commits subject, such as `fix: keep a seed's path group`.
+2. Before each commit, run the checks in [Testing instructions](#testing-instructions).
+3. Write each commit message as a [Conventional Commits](https://www.conventionalcommits.org/) subject, such as `fix: ...` or `feat: ...`.
 
 A pull request runs `.github/workflows/check.yaml`.
-Each push to `main` runs `.github/workflows/release.yaml`, which runs those checks, then publishes to npm and JSR and tags a release.
-The release version takes its major and minor from `package.json` and the workflow's run number as its patch, as `scripts/ci/release-version.sh` prints it.
+Each push to `main` runs `.github/workflows/release.yaml`, which runs the same checks and, once they pass, publishes to npm and JSR and tags a release.
+The release version takes its major and minor from `package.json` and its patch from the workflow's run number, as `scripts/ci/release-version.sh` prints it.
 
 ## License
 

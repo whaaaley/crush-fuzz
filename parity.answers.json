@@ -29,58 +29,93 @@
         ]
       },
       "README.md": {
-        "0121f5c56ad2": [
+        "18846afcc83f": [
           {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "048674ce04ef": [
+        "1cba6b39f386": [
           {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "0ff6ea621428": [
+        "20ce6b39423d": [
           {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "16eaec65ea8a": [
+        "3748f388f6d1": [
           {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "1c2e645941e9": [
+        "38425ae49cf1": [
           {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "259065d23dea": [
+        "4695ca2e290c": [
           {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "3c5f6461a765": [
+        "4b12fbaac2ad": [
           {
-            "why": "crush documents its record loop in Usage as the product, where crush-fuzz runs it over itself as a check",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
-            "behavior": "where the README sends a contributor to run crush"
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "56c665d0f535": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
         "5b329618c6de": [
           {
             "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "5e52616a1145": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "5ef98d2dc908": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "628dae3827c9": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "658eea5888b4": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
@@ -92,65 +127,114 @@
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "77baa6f4f9e1": [
+        "7a53ddf02210": [
           {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "79ce82e029cf": [
+        "7e8411664e19": [
           {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "7c9367654f1f": [
+        "830e6276211b": [
           {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "83419b8e3e40": [
+        "836353c626a7": [
           {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "908bb9cab989": [
+        "8411c08c699a": [
           {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "95409246417f": [
+        "8a30ed6ef18c": [
           {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "998893a33329": [
+        "a82ff9534032": [
           {
-            "why": "crush-fuzz is a fuzzing plugin with its own folders, not the staged engine",
-            "verdict": "project",
-            "behavior": "the layout the README maps for contributors"
-          }
-        ],
-        "ae6ec9ef2e9d": [
-          {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
         ],
-        "ba9082a2641d": [
+        "aa005a39ba8e": [
           {
-            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own entry, usage and layout",
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "af915ce17512": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "b161b8359be9": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "bc10bbf8f303": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "bcfcc4991bf8": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "ced432961471": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "d479372279ed": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "e42dcfdb0c11": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
+            "verdict": "project",
+            "behavior": "what the README tells a crush-fuzz user and contributor"
+          }
+        ],
+        "f200923429d4": [
+          {
+            "why": "crush-fuzz is a fuzzing plugin for crush, not the mutation engine, so its README describes its own setup, options and layout",
             "verdict": "project",
             "behavior": "what the README tells a crush-fuzz user and contributor"
           }
@@ -169,13 +253,6 @@
             "why": "crush-fuzz plugs into crush, so it peers on crush rather than on vite-plus",
             "verdict": "project",
             "behavior": "what a consumer must install beside crush-fuzz"
-          }
-        ],
-        "1adf8a31067b": [
-          {
-            "why": "crush-fuzz exports one plugin entry; reporter, hints, api and task-meta are crush entry points",
-            "verdict": "project",
-            "behavior": "what a consumer can import from @whaaaley/crush-fuzz"
           }
         ],
         "63639695e452": [
@@ -213,6 +290,13 @@
             "behavior": "crush-fuzz runtime dependencies"
           }
         ],
+        "f0374055fc41": [
+          {
+            "why": "crush-fuzz exports one plugin entry; reporter, hints, api and task-meta are crush entry points",
+            "verdict": "project",
+            "behavior": "the entry points a crush-fuzz install exposes"
+          }
+        ],
         "fc8ee79c1dfd": [
           {
             "why": "crush-fuzz ships no migrations, ported licenses, skill or references, only its built dist",
@@ -227,6 +311,24 @@
             "why": "crush-fuzz has zod schemas but no Drizzle tables",
             "verdict": "project",
             "behavior": "what the JSR publish comment explains"
+          }
+        ]
+      },
+      "scripts/issues": {
+        "file": [
+          {
+            "why": "crush-fuzz runs no saga, so it has no saga issues or reviewer script",
+            "verdict": "project",
+            "behavior": "which tools crush-fuzz's own workflow runs"
+          }
+        ]
+      },
+      "scripts/review": {
+        "file": [
+          {
+            "why": "crush-fuzz runs no saga, so it has no saga issues or reviewer script",
+            "verdict": "project",
+            "behavior": "which tools crush-fuzz's own workflow runs"
           }
         ]
       },
